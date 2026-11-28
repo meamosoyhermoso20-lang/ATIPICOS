@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formato Situaciones Atípicas Control Escolar - UAMP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .official-banner {
+            background-color: #ffff00;
+            color: #000000;
+            border: 2px solid #000000;
+            border-bottom: none;
+        }
+        .atipicas-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            table-layout: fixed;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .atipicas-table th {
+            border: 1.5px solid #000000;
+            background-color: #f8fafc;
+            color: #000000;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 8px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            line-height: 1.35;
+        }
+        .atipicas-table td {
+            border: 1.5px solid #000000;
+            color: #000000;
+            font-size: 11.5px;
+            padding: 8px 8px;
+            vertical-align: middle;
+            line-height: 1.45;
+            letter-spacing: 0.15px;
+            transition: background-color 0.15s ease;
+        }
+        .atipicas-table td[contenteditable="true"]:focus,
+        .atipicas-table th[contenteditable="true"]:focus {
+            outline: 2px solid #1d4ed8;
+            background-color: #eff6ff;
+        }
+        @media print {
+            @page {
+                size: letter landscape;
+                margin: 10mm;
+            }
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            #printableFormatContainer {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            #printableFormatContainer > div {
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+            .atipicas-table {
+                width: 100% !important;
+                table-layout: fixed !important;
+            }
+            .atipicas-table thead {
+                display: table-header-group;
+            }
+            .atipicas-table tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+    <script id="bubuAtipicasEmbeddedState" type="application/json">
+{
+  "version": 1,
+  "lastRemoteSha": "",
+  "adminCode": "12",
+  "bannerTitle": "FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS",
+  "columnHeaders": [
+    "NO",
+    "MATRICULA",
+    "LICENCIATURA",
+    "NOMBRE DEL ALUMNO",
+    "GRUPO",
+    "INCIDENCIA",
+    "ACCION REALIZADA",
+    "COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA"
+  ],
+  "githubConfig": {
+    "owner": "meamosoyhermoso20-lang",
+    "repo": "ATIPICOS",
+    "branch": "main",
+    "filePath": "situaciones_atipicas.html",
+    "token": ""
+  },
+  "records": [
+    {
+      "id": "rec_1",
+      "matricula": "26110657",
+      "licenciatura": "ARQUITECTURA",
+      "nombre": "MARQUEZ RIVERA SANTIAGO",
+      "grupo": "1A",
+      "incidencia": "SIN EQUIVALENCIA DE ESTUDIO",
+      "accion": "Llamada telefonica con el tutor del alumno, ira a la escuela donde relizaron el certificado para pedir su equivalencia y entregarla",
+      "comentario": ""
+    },
+    {
+      "id": "rec_2",
+      "matricula": "25110082",
+      "licenciatura": "ENFERMERIA",
+      "nombre": "FRANCISCO PERDOMO ESTRELLA",
+      "grupo": "1A",
+      "incidencia": "ACTA DE NACIMIENTO INCORRECTA",
+      "accion": "Llamada telefonica, para pedir entregue el acta de nacimiento correcta",
+      "comentario": "Tutor Entrega acta de nacimiento correcta el 27/11/2026"
+    },
+    {
+      "id": "rec_3",
+      "matricula": "26111060",
+      "licenciatura": "ACONDICIONAMIENTO FISICO",
+      "nombre": "LOPEZ RAMOS JULIO SEBASTIAN",
+      "grupo": "1A",
+      "incidencia": "CURP INCORRECTO EN CERTIFICADO DE BACHILLERATO",
+      "accion": "Se habla de forma personal con el alumno, sobre el error y el tiempo que tiene para entregarla de forma correcta, asi mismo firma una carta compromiso el 27/11/2026",
+      "comentario": ""
+    },
+    {
+      "id": "rec_4",
+      "matricula": "",
+      "licenciatura": "",
+      "nombre": "",
+      "grupo": "",
+      "incidencia": "",
+      "accion": "",
+      "comentario": ""
+    },
+    {
+      "id": "rec_5",
+      "matricula": "",
+      "licenciatura": "",
+      "nombre": "",
+      "grupo": "",
+      "incidencia": "",
+      "accion": "",
+      "comentario": ""
+    }
+  ]
+}
+</script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-24{width:6rem}.w-full{width:100%}.min-w-\[1150px\]{min-width:1150px}.min-w-\[260px\]{min-width:260px}.max-w-\[1680px\]{max-width:1680px}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-300\/40{border-color:rgb(252 211 77 / 0.4)}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.border-blue-900{--tw-border-opacity:1;border-color:rgb(30 58 138 / var(--tw-border-opacity, 1))}.border-emerald-400\/40{border-color:rgb(52 211 153 / 0.4)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-400\/20{background-color:rgb(251 191 36 / 0.2)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-blue-900\/70{background-color:rgb(30 58 138 / 0.7)}.bg-blue-950{--tw-bg-opacity:1;background-color:rgb(23 37 84 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-3{padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-800:hover{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-900:hover{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-900:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 138 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:w-96{width:24rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 768px){.md\:col-span-2{grid-column:span 2 / span 2}.md\:col-span-3{grid-column:span 3 / span 3}.md\:col-span-4{grid-column:span 4 / span 4}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+    <!-- NOTIFICACIÓN FLOTANTE -->
+    <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-bold flex items-center gap-2.5 max-w-md hidden">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toastMessage">Panel de Administrador habilitado.</span>
+    </div>
+
+    <!-- BARRA SUPERIOR DE CONTROL Y SINCRONIZACIÓN GLOBAL -->
+    <header class="no-print bg-blue-950 text-white border-b border-blue-900 sticky top-0 z-40 shadow-md">
+        <div class="max-w-[1680px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-yellow-400 text-slate-950 flex items-center justify-center font-black text-xs shadow">
+                    UAMP
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-extrabold text-sm tracking-tight">CONTROL ESCOLAR · SITUACIONES ATÍPICAS</span>
+                        <span id="roleModeBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold">Modo Administrador</span>
+                        <span id="globalVersionBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-extrabold">v1.0</span>
+                        <span id="globalSyncStatusBadge" class="px-2.5 py-0.5 rounded-full bg-blue-900 border border-blue-700 text-blue-100 text-[10px] font-semibold">Global meamosoyhermoso20-lang/ATIPICOS</span>
+                    </div>
+                    <p class="text-[11px] text-blue-200">Universidad América Puebla · Alumnos Inscritos · Ajuste Inteligente Tamaño Carta (Multipágina)</p>
+                </div>
+            </div>
+
+            <!-- SELECTOR DE ACCESO VISITANTE / ADMINISTRADOR -->
+            <form onsubmit="return unlockAdminRole(event)" class="flex items-center gap-1.5 bg-blue-900/70 px-2.5 py-1.5 rounded-xl border border-blue-800">
+                <span class="text-[11px] font-bold text-blue-200">Panel Admin:</span>
+                <input type="password" id="inpAdminRoleCode" placeholder="Clave" class="w-24 px-2 py-1 rounded-lg bg-white text-slate-900 text-xs font-mono font-bold focus:outline-none hidden">
+                <button type="submit" id="btnUnlockAdminRole" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition cursor-pointer hidden">
+                    Abrir Admin
+                </button>
+                <button type="button" id="btnExitAdminRole" onclick="exitAdminRole()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+                    Cerrar Admin
+                </button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="syncGlobalFromGithub(true)" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 border border-blue-700 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <span>Sincronizar Global</span>
+                </button>
+                <button type="button" id="btnToggleGithubPanel" onclick="toggleGithubPanel()" class="admin-only-ctrl px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition cursor-pointer">
+                    Panel Administrador
+                </button>
+                <button type="button" onclick="exportToExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer">
+                    Exportar Excel (.xlsx)
+                </button>
+                <button type="button" onclick="exportToPDF()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer">
+                    Descargar PDF Carta
+                </button>
+                <button type="button" onclick="printLetterSmart()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer">
+                    Imprimir Carta
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="flex-1 max-w-[1680px] w-full mx-auto p-4 space-y-4">
+
+        <!-- PANEL COMPLETO DE ADMINISTRADOR (AJUSTE DE PDF, FORMATO Y GITHUB) -->
+        <section id="githubSyncPanel" class="no-print admin-only-ctrl bg-slate-900 text-white rounded-3xl p-5 shadow-xl border border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">Panel Maestro de Administrador</span>
+                    <h2 class="text-base font-extrabold mt-1">Configuración de Formato, Ajuste Inteligente PDF/Impresión y Sincronización GitHub</h2>
+                </div>
+                <button type="button" onclick="toggleGithubPanel(false)" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold cursor-pointer">Minimizar Panel</button>
+            </div>
+
+            <!-- CONTROLES DE AJUSTE DE LETRA Y ESPACIADO PARA QUE EL PDF NO SE AMONTONE -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-950/60 p-3.5 rounded-2xl border border-slate-800">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Tamaño de Letra en PDF/Tabla (pt)</label>
+                    <select id="selPdfFontSize" onchange="updatePdfLayoutSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+                        <option value="8">8 pt (Compacto)</option>
+                        <option value="8.5">8.5 pt (Equilibrado)</option>
+                        <option value="9" selected="">9 pt (Recomendado - Sin amontonar)</option>
+                        <option value="9.5">9.5 pt (Amplio)</option>
+                        <option value="10">10 pt (Grande)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Espaciado Vertical entre Renglones</label>
+                    <select id="selPdfLineHeight" onchange="updatePdfLayoutSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+                        <option value="1.3">1.30 (Estándar)</option>
+                        <option value="1.45" selected="">1.45 (Holgado - Legible)</option>
+                        <option value="1.6">1.60 (Extra amplio)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Margen Interno de Celdas (px)</label>
+                    <select id="selPdfCellPadding" onchange="updatePdfLayoutSettings()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+                        <option value="6">6 px (Normal)</option>
+                        <option value="9" selected="">9 px (Amplio - Limpio)</option>
+                        <option value="12">12 px (Extra aire)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Clave de Acceso Administrador</label>
+                    <input type="text" id="inpChangeAdminCode" value="12" oninput="updateAdminAccessCode(this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-800 text-amber-300 text-xs font-mono font-bold border border-slate-700">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-12">
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">URL del Repositorio GitHub (Vinculación Directa)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="inpGhRepoUrl" value="https://github.com/meamosoyhermoso20-lang/ATIPICOS" placeholder="https://github.com/usuario/ATIPICOS" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-emerald-300">
+                        <button type="button" onclick="applyGithubRepoUrlAndVerify()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold shrink-0 cursor-pointer">Vincular URL</button>
+                    </div>
+                </div>
+                <div class="md:col-span-3">
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Propietario GitHub</label>
+                    <input type="text" id="inpGhOwner" value="meamosoyhermoso20-lang" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                </div>
+                <div class="md:col-span-3">
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Repositorio</label>
+                    <input type="text" id="inpGhRepo" value="ATIPICOS" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Rama</label>
+                    <input type="text" id="inpGhBranch" value="main" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                </div>
+                <div class="md:col-span-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-[11px] font-bold text-slate-300">Token GitHub (permiso repo)</label>
+                        <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Situaciones_Atipicas_ATIPICOS_UAMP" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-300 hover:underline font-bold">+ Generar Token</a>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <input type="password" id="inpGhToken" placeholder="ghp_ o github_pat_..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-white">
+                        <button type="button" onclick="saveGithubConfigFromInputs()" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold shrink-0 cursor-pointer">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div id="ghStatusLog" class="text-[11px] font-mono text-emerald-300 bg-slate-950/80 px-3.5 py-2 rounded-xl border border-slate-800 flex-1 min-w-[260px]">
+                    Vinculado a meamosoyhermoso20-lang/ATIPICOS (main) · Listo para sincronizar o publicar cambios globales.
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="verifyGithubRepoConnection()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold transition cursor-pointer">
+                        Verificar Repositorio ATIPICOS
+                    </button>
+                    <button type="button" onclick="syncGlobalFromGithub(true)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold transition cursor-pointer">
+                        Descargar Última Versión de GitHub
+                    </button>
+                    <button type="button" id="btnPublishGithubNow" onclick="publishGlobalToGithub(this)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg transition cursor-pointer">
+                        Guardar y Publicar Globalmente en GitHub
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE BÚSQUEDA Y ACCIONES DE REGISTRO -->
+        <section class="no-print bg-white rounded-3xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+                <input type="text" id="inpSearchFilter" oninput="renderAtipicasTable()" placeholder="Buscar por matrícula, alumno, licenciatura o incidencia..." class="w-full sm:w-96 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-900">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span id="summaryCountsBadge" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold">3 registros activos</span>
+                <button type="button" onclick="saveAndDownloadSourceCodeHtml()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shadow-sm transition cursor-pointer">
+                    Guardar Tabla en Código
+                </button>
+                <button type="button" onclick="addNewEmptyRow()" class="px-4 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-extrabold shadow-sm transition cursor-pointer">
+                    + Agregar Fila
+                </button>
+            </div>
+        </section>
+
+        <!-- TABLA OFICIAL EDITABLE EN VIVO -->
+        <section id="printableFormatContainer" class="bg-white rounded-3xl border border-slate-300 p-5 shadow-md overflow-x-auto">
+            <div class="min-w-[1150px]">
+                <!-- ENCABEZADO OFICIAL AMARILLO EDITABLE A CRITERIO LIBRE -->
+                <div id="officialBannerTitle" contenteditable="true" onblur="updateBannerTitle(this.innerText)" class="official-banner py-2.5 px-4 text-center font-black text-base tracking-wide uppercase outline-none focus:ring-2 focus:ring-blue-900">FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS</div>
+
+                <table class="atipicas-table" id="atipicasMainTable">
+                    <thead>
+                        <tr>
+                            <th contenteditable="true" onblur="updateColumnHeader(0, this.innerText)" style="width: 4%; text-align: center;">NO</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(1, this.innerText)" style="width: 8%; text-align: center;">MATRICULA</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(2, this.innerText)" style="width: 14%; text-align: center;">LICENCIATURA</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(3, this.innerText)" style="width: 17%; text-align: center;">NOMBRE DEL ALUMNO</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(4, this.innerText)" style="width: 5%; text-align: center;">GRUPO</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(5, this.innerText)" style="width: 16%; text-align: center;">INCIDENCIA</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(6, this.innerText)" style="width: 19%; text-align: center;">ACCION REALIZADA</th>
+                            <th contenteditable="true" onblur="updateColumnHeader(7, this.innerText)" style="width: 14%; text-align: center;">COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA</th>
+                            <th class="no-print admin-col-header" style="width: 3%; text-align: center;">✕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="atipicasTableBody">
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">1</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">26110657</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">ARQUITECTURA</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'nombre', this.innerText)" style="font-weight: 700; padding: 9px 8px; line-height: 1.45;">MARQUEZ RIVERA SANTIAGO</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">1A</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'incidencia', this.innerText)" style="font-weight: 600; padding: 9px 8px; line-height: 1.45;">SIN EQUIVALENCIA DE ESTUDIO</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'accion', this.innerText)" style="padding: 9px 8px; line-height: 1.45;">Llamada telefonica con el tutor del alumno, ira a la escuela donde relizaron el certificado para pedir su equivalencia y entregarla</td>
+                        <td contenteditable="true" onblur="updateCellField(0, 'comentario', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td class="no-print" style="text-align: center; ">
+                            <button type="button" onclick="deleteRowAt(0)" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button>
+                        </td>
+                    </tr>
+                
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">2</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">25110082</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">ENFERMERIA</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'nombre', this.innerText)" style="font-weight: 700; padding: 9px 8px; line-height: 1.45;">FRANCISCO PERDOMO ESTRELLA</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">1A</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'incidencia', this.innerText)" style="font-weight: 600; padding: 9px 8px; line-height: 1.45;">ACTA DE NACIMIENTO INCORRECTA</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'accion', this.innerText)" style="padding: 9px 8px; line-height: 1.45;">Llamada telefonica, para pedir entregue el acta de nacimiento correcta</td>
+                        <td contenteditable="true" onblur="updateCellField(1, 'comentario', this.innerText)" style="padding: 9px 8px; line-height: 1.45;">Tutor Entrega acta de nacimiento correcta el 27/11/2026</td>
+                        <td class="no-print" style="text-align: center; ">
+                            <button type="button" onclick="deleteRowAt(1)" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button>
+                        </td>
+                    </tr>
+                
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">3</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">26111060</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">ACONDICIONAMIENTO FISICO</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'nombre', this.innerText)" style="font-weight: 700; padding: 9px 8px; line-height: 1.45;">LOPEZ RAMOS JULIO SEBASTIAN</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">1A</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'incidencia', this.innerText)" style="font-weight: 600; padding: 9px 8px; line-height: 1.45;">CURP INCORRECTO EN CERTIFICADO DE BACHILLERATO</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'accion', this.innerText)" style="padding: 9px 8px; line-height: 1.45;">Se habla de forma personal con el alumno, sobre el error y el tiempo que tiene para entregarla de forma correcta, asi mismo firma una carta compromiso el 27/11/2026</td>
+                        <td contenteditable="true" onblur="updateCellField(2, 'comentario', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td class="no-print" style="text-align: center; ">
+                            <button type="button" onclick="deleteRowAt(2)" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button>
+                        </td>
+                    </tr>
+                
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">4</td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'nombre', this.innerText)" style="font-weight: 700; padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'incidencia', this.innerText)" style="font-weight: 600; padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'accion', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(3, 'comentario', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td class="no-print" style="text-align: center; ">
+                            <button type="button" onclick="deleteRowAt(3)" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button>
+                        </td>
+                    </tr>
+                
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;">5</td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'nombre', this.innerText)" style="font-weight: 700; padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: 9px 6px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'incidencia', this.innerText)" style="font-weight: 600; padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'accion', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td contenteditable="true" onblur="updateCellField(4, 'comentario', this.innerText)" style="padding: 9px 8px; line-height: 1.45;"></td>
+                        <td class="no-print" style="text-align: center; ">
+                            <button type="button" onclick="deleteRowAt(4)" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button>
+                        </td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const LOCAL_ATIPICAS_KEY = 'UAMP_SITUACIONES_ATIPICAS_STATE_V1';
+        const LOCAL_ATIPICAS_TOKEN_KEY = 'SISTEMA_BUBU_ADMIN_GH_TOKEN_V1';
+
+        let isAdminMode = false;
+
+        let appState = {
+            version: 1,
+            lastRemoteSha: '',
+            adminCode: '12',
+            pdfSettings: {
+                fontSize: '9',
+                lineHeight: '1.45',
+                cellPadding: '9'
+            },
+            bannerTitle: 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS',
+            columnHeaders: [
+                'NO',
+                'MATRICULA',
+                'LICENCIATURA',
+                'NOMBRE DEL ALUMNO',
+                'GRUPO',
+                'INCIDENCIA',
+                'ACCION REALIZADA',
+                'COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA'
+            ],
+            githubConfig: {
+                owner: 'meamosoyhermoso20-lang',
+                repo: 'ATIPICOS',
+                branch: 'main',
+                filePath: 'situaciones_atipicas.html',
+                token: ''
+            },
+            records: []
+        };
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const label = document.getElementById('toastMessage');
+            if (!banner || !label) return;
+            label.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => banner.classList.add('hidden'), 3500);
+        }
+
+        function getStoredToken() {
+            try {
+                return (localStorage.getItem(LOCAL_ATIPICAS_TOKEN_KEY) || '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function hydrateStateOnBoot() {
+            let embedded = null;
+            let local = null;
+            try {
+                const scriptEl = document.getElementById('bubuAtipicasEmbeddedState');
+                if (scriptEl && scriptEl.textContent) {
+                    embedded = JSON.parse(scriptEl.textContent.trim());
+                }
+            } catch (e) {}
+
+            try {
+                const rawLocal = localStorage.getItem(LOCAL_ATIPICAS_KEY);
+                if (rawLocal) local = JSON.parse(rawLocal);
+            } catch (e) {}
+
+            const chosen = (local && embedded)
+                ? (Number(local.version || 1) >= Number(embedded.version || 1) ? local : embedded)
+                : (local || embedded);
+
+            if (chosen) {
+                appState = {
+                    ...appState,
+                    ...chosen,
+                    adminCode: chosen.adminCode || '12',
+                    pdfSettings: {
+                        fontSize: '9',
+                        lineHeight: '1.45',
+                        cellPadding: '9',
+                        ...(chosen.pdfSettings || {})
+                    },
+                    bannerTitle: chosen.bannerTitle || 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS',
+                    columnHeaders: Array.isArray(chosen.columnHeaders) && chosen.columnHeaders.length === 8
+                        ? chosen.columnHeaders
+                        : appState.columnHeaders,
+                    githubConfig: {
+                        owner: 'meamosoyhermoso20-lang',
+                        repo: 'ATIPICOS',
+                        branch: 'main',
+                        filePath: 'situaciones_atipicas.html',
+                        ...(chosen.githubConfig || {}),
+                        token: getStoredToken() || chosen.githubConfig?.token || ''
+                    }
+                };
+            }
+            applyBannerAndHeadersToDom();
+            loadGithubConfigInputs();
+            applyRolePermissionsUI();
+            updateVersionBadges();
+        }
+
+        function applyBannerAndHeadersToDom() {
+            const bannerEl = document.getElementById('officialBannerTitle');
+            if (bannerEl) bannerEl.textContent = appState.bannerTitle || 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS';
+            const ths = document.querySelectorAll('#atipicasMainTable thead th');
+            (appState.columnHeaders || []).forEach((label, i) => {
+                if (ths[i]) ths[i].textContent = label;
+            });
+            const adminCodeInp = document.getElementById('inpChangeAdminCode');
+            if (adminCodeInp) adminCodeInp.value = appState.adminCode || '12';
+            const selFont = document.getElementById('selPdfFontSize');
+            const selLine = document.getElementById('selPdfLineHeight');
+            const selPad = document.getElementById('selPdfCellPadding');
+            if (selFont && appState.pdfSettings?.fontSize) selFont.value = String(appState.pdfSettings.fontSize);
+            if (selLine && appState.pdfSettings?.lineHeight) selLine.value = String(appState.pdfSettings.lineHeight);
+            if (selPad && appState.pdfSettings?.cellPadding) selPad.value = String(appState.pdfSettings.cellPadding);
+        }
+
+        function updatePdfLayoutSettings() {
+            appState.pdfSettings = {
+                fontSize: document.getElementById('selPdfFontSize')?.value || '9',
+                lineHeight: document.getElementById('selPdfLineHeight')?.value || '1.45',
+                cellPadding: document.getElementById('selPdfCellPadding')?.value || '9'
+            };
+            persistLocalState();
+            renderAtipicasTable();
+            showToast('Ajuste tipográfico de PDF y tabla actualizado.');
+        }
+
+        function updateBannerTitle(newTitle) {
+            appState.bannerTitle = String(newTitle || '').replace(/\n+/g, ' ').trim();
+            persistLocalState();
+        }
+
+        function updateColumnHeader(colIdx, newLabel) {
+            if (!Array.isArray(appState.columnHeaders)) return;
+            appState.columnHeaders[colIdx] = String(newLabel || '').replace(/\n+/g, ' ').trim();
+            persistLocalState();
+        }
+
+        function unlockAdminRole(event) {
+            if (event) event.preventDefault();
+            const code = (document.getElementById('inpAdminRoleCode')?.value || '').trim();
+            const expected = String(appState.adminCode || '12').trim();
+            if (code !== expected) {
+                showToast('Código de Administrador incorrecto.');
+                return false;
+            }
+            isAdminMode = true;
+            if (document.getElementById('inpAdminRoleCode')) document.getElementById('inpAdminRoleCode').value = '';
+            applyRolePermissionsUI();
+            toggleGithubPanel(true);
+            renderAtipicasTable();
+            showToast('Panel de Administrador habilitado.');
+            return false;
+        }
+
+        function exitAdminRole() {
+            isAdminMode = false;
+            toggleGithubPanel(false);
+            applyRolePermissionsUI();
+            renderAtipicasTable();
+            showToast('Modo Visitante activo: puedes editar la tabla, imprimir y descargar en Tamaño Carta.');
+        }
+
+        function updateAdminAccessCode(newCode) {
+            const clean = String(newCode || '').trim();
+            if (!clean) return;
+            appState.adminCode = clean;
+            persistLocalState();
+        }
+
+        function applyRolePermissionsUI() {
+            const badge = document.getElementById('roleModeBadge');
+            const btnEnter = document.getElementById('btnUnlockAdminRole');
+            const btnExit = document.getElementById('btnExitAdminRole');
+            const codeInp = document.getElementById('inpAdminRoleCode');
+            const btnGh = document.getElementById('btnToggleGithubPanel');
+            const ghPanel = document.getElementById('githubSyncPanel');
+            const bannerEl = document.getElementById('officialBannerTitle');
+            const ths = document.querySelectorAll('#atipicasMainTable thead th');
+
+            if (isAdminMode) {
+                if (badge) {
+                    badge.textContent = 'Modo Administrador';
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold';
+                }
+                btnEnter?.classList.add('hidden');
+                codeInp?.classList.add('hidden');
+                btnExit?.classList.remove('hidden');
+                btnGh?.classList.remove('hidden');
+                if (bannerEl) bannerEl.contentEditable = 'true';
+                ths.forEach((th, idx) => {
+                    if (idx < 8) th.contentEditable = 'true';
+                    if (th.classList.contains('admin-col-header')) th.style.display = '';
+                });
+            } else {
+                if (badge) {
+                    badge.textContent = 'Modo Visitante';
+                    badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold';
+                }
+                btnEnter?.classList.remove('hidden');
+                codeInp?.classList.remove('hidden');
+                btnExit?.classList.add('hidden');
+                btnGh?.classList.add('hidden');
+                ghPanel?.classList.add('hidden');
+                if (bannerEl) bannerEl.contentEditable = 'false';
+                ths.forEach((th, idx) => {
+                    if (idx < 8) th.contentEditable = 'false';
+                    if (th.classList.contains('admin-col-header')) th.style.display = 'none';
+                });
+            }
+        }
+
+        function persistLocalState() {
+            try {
+                const serializable = buildCleanSerializableState();
+                localStorage.setItem(LOCAL_ATIPICAS_KEY, JSON.stringify(serializable));
+                injectEmbeddedScriptIntoDom();
+                updateVersionBadges();
+            } catch (e) {}
+        }
+
+        function buildCleanSerializableState() {
+            return {
+                version: Number(appState.version || 1),
+                lastRemoteSha: appState.lastRemoteSha || '',
+                adminCode: appState.adminCode || '12',
+                pdfSettings: appState.pdfSettings || { fontSize: '9', lineHeight: '1.45', cellPadding: '9' },
+                bannerTitle: appState.bannerTitle || 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS',
+                columnHeaders: appState.columnHeaders || [],
+                githubConfig: {
+                    owner: appState.githubConfig?.owner || 'meamosoyhermoso20-lang',
+                    repo: appState.githubConfig?.repo || 'ATIPICOS',
+                    branch: appState.githubConfig?.branch || 'main',
+                    filePath: appState.githubConfig?.filePath || 'situaciones_atipicas.html',
+                    token: ''
+                },
+                records: appState.records || []
+            };
+        }
+
+        function injectEmbeddedScriptIntoDom() {
+            const payload = JSON.stringify(buildCleanSerializableState(), null, 2).replace(/<\/script>/gi, '<\\/script>');
+            let el = document.getElementById('bubuAtipicasEmbeddedState');
+            if (!el) {
+                el = document.createElement('script');
+                el.id = 'bubuAtipicasEmbeddedState';
+                el.type = 'application/json';
+                document.head.appendChild(el);
+            }
+            el.textContent = `\n${payload}\n`;
+        }
+
+        function updateVersionBadges() {
+            const verBadge = document.getElementById('globalVersionBadge');
+            const statusBadge = document.getElementById('globalSyncStatusBadge');
+            const shaShort = appState.lastRemoteSha ? ` · #${String(appState.lastRemoteSha).slice(0, 7)}` : '';
+            if (verBadge) verBadge.textContent = `v${appState.version || 1}.0`;
+            if (statusBadge) {
+                statusBadge.textContent = `Global ${appState.githubConfig.owner}/${appState.githubConfig.repo}${shaShort}`;
+            }
+        }
+
+        function renderAtipicasTable() {
+            const tbody = document.getElementById('atipicasTableBody');
+            if (!tbody) return;
+            const query = (document.getElementById('inpSearchFilter')?.value || '').trim().toLowerCase();
+
+            const records = appState.records || [];
+            let activeCases = 0;
+
+            records.forEach(r => {
+                const hasStudent = (r.matricula || r.nombre || r.incidencia).trim() !== '';
+                if (hasStudent) activeCases++;
+            });
+
+            const summaryBadge = document.getElementById('summaryCountsBadge');
+            if (summaryBadge) {
+                summaryBadge.textContent = `${activeCases} registros activos`;
+            }
+
+            const cellPad = `${appState.pdfSettings?.cellPadding || '9'}px`;
+            const lineH = appState.pdfSettings?.lineHeight || '1.45';
+
+            tbody.innerHTML = records.map((rec, idx) => {
+                const haystack = [rec.matricula, rec.licenciatura, rec.nombre, rec.grupo, rec.incidencia, rec.accion, rec.comentario].join(' ').toLowerCase();
+                if (query && !haystack.includes(query)) return '';
+                const adminDelCell = isAdminMode
+                    ? `<td class="no-print" style="text-align: center;"><button type="button" onclick="deleteRowAt(${idx})" title="Eliminar fila" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs cursor-pointer">✕</button></td>`
+                    : `<td class="no-print" style="display:none;"></td>`;
+                return `
+                    <tr class="bg-white">
+                        <td style="text-align: center; font-weight: 700; padding: ${cellPad} 6px; line-height: ${lineH};">${idx + 1}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'matricula', this.innerText)" style="text-align: center; font-weight: 700; padding: ${cellPad} 6px; line-height: ${lineH};">${escapeHtml(rec.matricula)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'licenciatura', this.innerText)" style="text-align: center; font-weight: 700; padding: ${cellPad} 6px; line-height: ${lineH};">${escapeHtml(rec.licenciatura)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'nombre', this.innerText)" style="font-weight: 700; padding: ${cellPad} 8px; line-height: ${lineH};">${escapeHtml(rec.nombre)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'grupo', this.innerText)" style="text-align: center; font-weight: 700; padding: ${cellPad} 6px; line-height: ${lineH};">${escapeHtml(rec.grupo)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'incidencia', this.innerText)" style="font-weight: 600; padding: ${cellPad} 8px; line-height: ${lineH};">${escapeHtml(rec.incidencia)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'accion', this.innerText)" style="padding: ${cellPad} 8px; line-height: ${lineH};">${escapeHtml(rec.accion)}</td>
+                        <td contenteditable="true" onblur="updateCellField(${idx}, 'comentario', this.innerText)" style="padding: ${cellPad} 8px; line-height: ${lineH};">${escapeHtml(rec.comentario)}</td>
+                        ${adminDelCell}
+                    </tr>
+                `;
+            }).join('');
+
+            const fontPt = appState.pdfSettings?.fontSize || '9';
+            tbody.querySelectorAll('td').forEach(td => {
+                td.style.fontSize = `${fontPt}pt`;
+            });
+        }
+
+        function updateCellField(rowIndex, fieldName, rawVal) {
+            if (!appState.records?.[rowIndex]) return;
+            appState.records[rowIndex][fieldName] = String(rawVal ?? '').replace(/\n+/g, ' ').trim();
+            persistLocalState();
+            const activeCases = (appState.records || []).filter(r => (r.matricula || r.nombre || r.incidencia).trim() !== '').length;
+            const summaryBadge = document.getElementById('summaryCountsBadge');
+            if (summaryBadge) summaryBadge.textContent = `${activeCases} registros activos`;
+        }
+
+        function addNewEmptyRow() {
+            appState.records = appState.records || [];
+            appState.records.push({
+                id: 'rec_' + Date.now(),
+                matricula: '',
+                licenciatura: '',
+                nombre: '',
+                grupo: '',
+                incidencia: '',
+                accion: '',
+                comentario: ''
+            });
+            persistLocalState();
+            renderAtipicasTable();
+            showToast('Nueva fila agregada para seguimiento.');
+        }
+
+        function deleteRowAt(rowIndex) {
+            if (!isAdminMode) return;
+            appState.records.splice(rowIndex, 1);
+            persistLocalState();
+            renderAtipicasTable();
+            showToast('Fila eliminada.');
+        }
+
+        function toggleGithubPanel(forceState) {
+            if (!isAdminMode) return;
+            const panel = document.getElementById('githubSyncPanel');
+            if (!panel) return;
+            const show = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !show);
+        }
+
+        function loadGithubConfigInputs() {
+            const cfg = appState.githubConfig || {};
+            const owner = cfg.owner || 'meamosoyhermoso20-lang';
+            const repo = cfg.repo || 'ATIPICOS';
+            if (document.getElementById('inpGhRepoUrl')) document.getElementById('inpGhRepoUrl').value = `https://github.com/${owner}/${repo}`;
+            if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = owner;
+            if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = repo;
+            if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = cfg.branch || 'main';
+            if (document.getElementById('inpGhToken')) document.getElementById('inpGhToken').value = getStoredToken() || cfg.token || '';
+        }
+
+        function saveGithubConfigFromInputs() {
+            const owner = (document.getElementById('inpGhOwner')?.value || 'meamosoyhermoso20-lang').trim();
+            const repo = (document.getElementById('inpGhRepo')?.value || 'ATIPICOS').trim();
+            const branch = (document.getElementById('inpGhBranch')?.value || 'main').trim();
+            const token = (document.getElementById('inpGhToken')?.value || '').trim();
+            if (token) {
+                try { localStorage.setItem(LOCAL_ATIPICAS_TOKEN_KEY, token); } catch (e) {}
+            }
+            appState.githubConfig = {
+                owner,
+                repo,
+                branch,
+                filePath: 'situaciones_atipicas.html',
+                token
+            };
+            persistLocalState();
+            showToast(`Configuración GitHub guardada (${owner}/${repo}).`);
+        }
+
+        async function applyGithubRepoUrlAndVerify() {
+            const urlVal = (document.getElementById('inpGhRepoUrl')?.value || '').trim();
+            const m = urlVal.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+            if (m) {
+                if (document.getElementById('inpGhOwner')) document.getElementById('inpGhOwner').value = m[1];
+                if (document.getElementById('inpGhRepo')) document.getElementById('inpGhRepo').value = m[2].replace(/\.git$/i, '');
+            }
+            await verifyGithubRepoConnection();
+        }
+
+        function setGhLog(msg) {
+            const logEl = document.getElementById('ghStatusLog');
+            if (logEl) logEl.textContent = msg;
+        }
+
+        function decodeUtf8Base64(b64) {
+            const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        function encodeUtf8Base64(text) {
+            const bytes = new TextEncoder().encode(text);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        function buildSelfContainedHtmlForGithub() {
+            injectEmbeddedScriptIntoDom();
+            const payload = JSON.stringify(buildCleanSerializableState(), null, 2).replace(/<\/script>/gi, '<\\/script>');
+            const scriptBlock = `<script id="bubuAtipicasEmbeddedState" type="application/json">\n${payload}\n<\/script>`;
+            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            if (/<script\s+id=["']bubuAtipicasEmbeddedState["'][^>]*>[\s\S]*?<\/script>/i.test(html)) {
+                html = html.replace(/<script\s+id=["']bubuAtipicasEmbeddedState["'][^>]*>[\s\S]*?<\/script>/i, scriptBlock);
+            } else {
+                html = html.replace(/<\/head>/i, `${scriptBlock}\n</head>`);
+            }
+            return html;
+        }
+
+        function saveAndDownloadSourceCodeHtml() {
+            appState.version = Number(appState.version || 1) + 1;
+            persistLocalState();
+            const fullHtml = buildSelfContainedHtmlForGithub();
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'situaciones_atipicas.html';
+            a.click();
+            showToast(`Tabla guardada en código fuente (v${appState.version}.0) y descargada.`);
+        }
+
+        async function verifyGithubRepoConnection() {
+            saveGithubConfigFromInputs();
+            const cfg = appState.githubConfig;
+            const token = getStoredToken() || cfg.token || '';
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            if (token) headers['Authorization'] = token.startsWith('github_pat_') ? `Bearer ${token}` : `token ${token}`;
+
+            try {
+                const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers, cache: 'no-store' });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.message || `HTTP ${res.status}`);
+                }
+                const data = await res.json();
+                const defBranch = data.default_branch || 'main';
+                appState.githubConfig.branch = defBranch;
+                if (document.getElementById('inpGhBranch')) document.getElementById('inpGhBranch').value = defBranch;
+                persistLocalState();
+                setGhLog(`Repositorio verificado: ${cfg.owner}/${cfg.repo} (rama "${defBranch}"). Listo para sincronizar.`);
+                showToast(`Repositorio ${cfg.owner}/${cfg.repo} conectado correctamente.`);
+            } catch (e) {
+                setGhLog(`Aviso al verificar ${cfg.owner}/${cfg.repo}: ${e.message}. Si es privado, ingresa tu token con permiso "repo".`);
+                showToast(`Aviso: ${e.message}`);
+            }
+        }
+
+        async function syncGlobalFromGithub(manual = false) {
+            const cfg = appState.githubConfig || {};
+            const owner = cfg.owner || 'meamosoyhermoso20-lang';
+            const repo = cfg.repo || 'ATIPICOS';
+            const branch = cfg.branch || 'main';
+            const filePath = cfg.filePath || 'situaciones_atipicas.html';
+            const token = getStoredToken() || cfg.token || '';
+
+            try {
+                const headers = { 'Accept': 'application/vnd.github+json' };
+                if (token) {
+                    headers['Authorization'] = token.startsWith('github_pat_') ? `Bearer ${token}` : `token ${token}`;
+                }
+                let rawHtml = '';
+                let remoteSha = '';
+
+                const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}&_t=${Date.now()}`;
+                const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    remoteSha = data.sha || '';
+                    if (data.content) rawHtml = decodeUtf8Base64(data.content);
+                }
+
+                if (!rawHtml) {
+                    const rawRes = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/${filePath}?_t=${Date.now()}`, { cache: 'no-store' });
+                    if (rawRes.ok) rawHtml = await rawRes.text();
+                }
+
+                if (rawHtml) {
+                    const match = rawHtml.match(/<script\s+id=["']bubuAtipicasEmbeddedState["'][^>]*>([\s\S]*?)<\/script>/i);
+                    if (match && match[1]) {
+                        const remoteState = JSON.parse(match[1].trim());
+                        const localVer = Number(appState.version || 1);
+                        const remoteVer = Number(remoteState.version || 1);
+                        if (remoteVer > localVer || (remoteSha && remoteSha !== appState.lastRemoteSha) || manual) {
+                            appState = {
+                                ...appState,
+                                ...remoteState,
+                                lastRemoteSha: remoteSha || appState.lastRemoteSha || '',
+                                githubConfig: {
+                                    ...appState.githubConfig,
+                                    ...(remoteState.githubConfig || {}),
+                                    token: token
+                                }
+                            };
+                            applyBannerAndHeadersToDom();
+                            persistLocalState();
+                            renderAtipicasTable();
+                            setGhLog(`Sincronizado con GitHub (${owner}/${repo}) · Versión v${appState.version}.0.`);
+                            if (manual) showToast(`Tabla sincronizada en tiempo real (v${appState.version}.0).`);
+                        }
+                    }
+                } else if (manual) {
+                    setGhLog(`Conectado a ${owner}/${repo} (${branch}). Aún no existe ${filePath} en el repositorio; usa "Guardar y Publicar Globalmente".`);
+                }
+            } catch (err) {
+                if (manual) {
+                    setGhLog(`Aviso al sincronizar: ${err.message}`);
+                    showToast('No se pudo obtener respuesta de GitHub; operando con datos locales.');
+                }
+            }
+        }
+
+        async function publishGlobalToGithub(btnEl = null) {
+            saveGithubConfigFromInputs();
+            const cfg = appState.githubConfig;
+            const token = getStoredToken() || cfg.token || '';
+            if (!token) {
+                showToast('Ingresa tu token personal de GitHub con permiso "repo" en el Panel de Administrador.');
+                setGhLog('Error: Falta el token personal de GitHub con permiso "repo".');
+                return;
+            }
+
+            const origText = btnEl ? btnEl.textContent : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = 'Publicando...';
+            }
+
+            try {
+                const headers = {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': token.startsWith('github_pat_') ? `Bearer ${token}` : `token ${token}`,
+                    'Content-Type': 'application/json'
+                };
+                const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.filePath}`;
+                let currentSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&_t=${Date.now()}`, { headers, cache: 'no-store' });
+                if (getRes.ok) {
+                    const info = await getRes.json();
+                    currentSha = info.sha || null;
+                }
+
+                appState.version = Number(appState.version || 1) + 1;
+                persistLocalState();
+
+                const htmlPayload = buildSelfContainedHtmlForGithub();
+                const putBody = {
+                    message: `Actualizacion global v${appState.version}.0 - Situaciones Atipicas UAMP`,
+                    content: encodeUtf8Base64(htmlPayload),
+                    branch: cfg.branch
+                };
+                if (currentSha) putBody.sha = currentSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers,
+                    body: JSON.stringify(putBody)
+                });
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `Error HTTP ${putRes.status}`);
+                }
+                const putJson = await putRes.json().catch(() => ({}));
+                if (putJson?.content?.sha) {
+                    appState.lastRemoteSha = putJson.content.sha;
+                }
+                persistLocalState();
+                setGhLog(`Publicado globalmente en ${cfg.owner}/${cfg.repo} (${cfg.branch}) · Versión v${appState.version}.0.`);
+                showToast(`Versión v${appState.version}.0 publicada globalmente en GitHub.`);
+            } catch (err) {
+                setGhLog(`Error al publicar en GitHub: ${err.message}`);
+                showToast(`Error GitHub: ${err.message}`);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.textContent = origText;
+                }
+            }
+        }
+
+        function exportToExcel() {
+            const headers = appState.columnHeaders || [
+                'NO', 'MATRICULA', 'LICENCIATURA', 'NOMBRE DEL ALUMNO',
+                'GRUPO', 'INCIDENCIA', 'ACCION REALIZADA', 'COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA'
+            ];
+            const rows = (appState.records || []).map((rec, idx) => ({
+                [headers[0] || 'NO']: idx + 1,
+                [headers[1] || 'MATRICULA']: rec.matricula || '',
+                [headers[2] || 'LICENCIATURA']: rec.licenciatura || '',
+                [headers[3] || 'NOMBRE DEL ALUMNO']: rec.nombre || '',
+                [headers[4] || 'GRUPO']: rec.grupo || '',
+                [headers[5] || 'INCIDENCIA']: rec.incidencia || '',
+                [headers[6] || 'ACCION REALIZADA']: rec.accion || '',
+                [headers[7] || 'COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA']: rec.comentario || ''
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Situaciones_Atipicas');
+            XLSX.writeFile(wb, `Situaciones_Atipicas_UAMP_v${appState.version || 1}.xlsx`);
+            showToast('Archivo Excel exportado correctamente.');
+        }
+
+        function openFallbackPrintWindow() {
+            const headers = appState.columnHeaders || [
+                'NO', 'MATRICULA', 'LICENCIATURA', 'NOMBRE DEL ALUMNO',
+                'GRUPO', 'INCIDENCIA', 'ACCION REALIZADA', 'COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA'
+            ];
+            const widths = ['4%', '8%', '13%', '17%', '5%', '16%', '21%', '16%'];
+            const fontPt = appState.pdfSettings?.fontSize || '9';
+            const lineH = appState.pdfSettings?.lineHeight || '1.45';
+            const cellPad = appState.pdfSettings?.cellPadding || '9';
+
+            const rowsHtml = (appState.records || []).map((rec, idx) => `
+                <tr>
+                    <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+                    <td style="text-align:center; font-weight:700;">${escapeHtml(rec.matricula)}</td>
+                    <td style="text-align:center; font-weight:700;">${escapeHtml(rec.licenciatura)}</td>
+                    <td style="font-weight:700;">${escapeHtml(rec.nombre)}</td>
+                    <td style="text-align:center; font-weight:700;">${escapeHtml(rec.grupo)}</td>
+                    <td style="font-weight:600;">${escapeHtml(rec.incidencia)}</td>
+                    <td>${escapeHtml(rec.accion)}</td>
+                    <td>${escapeHtml(rec.comentario)}</td>
+                </tr>
+            `).join('');
+
+            const printWin = window.open('', '_blank', 'width=1150,height=850');
+            if (!printWin) {
+                showToast('Permite las ventanas emergentes o presiona Ctrl+P / Cmd+P para imprimir.');
+                return;
+            }
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHtml(appState.bannerTitle || 'Formato Situaciones Atípicas')}</title>
+<style>
+@page { size: letter landscape; margin: 10mm; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; background: #fff; color: #000; }
+.banner { background: #ffff00; color: #000; border: 2px solid #000; border-bottom: none; padding: 8px 12px; text-align: center; font-weight: 900; font-size: 13pt; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; word-wrap: break-word; overflow-wrap: break-word; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th { border: 1.5px solid #000; background: #f8fafc; font-weight: 800; font-size: ${Math.max(7.5, Number(fontPt) - 0.5)}pt; padding: 7px 5px; text-align: center; }
+td { border: 1.5px solid #000; font-size: ${fontPt}pt; line-height: ${lineH}; padding: ${cellPad}px 7px; vertical-align: middle; }
+</style>
+</head>
+<body onload="setTimeout(function(){ window.focus(); window.print(); }, 150);">
+<div class="banner">${escapeHtml(appState.bannerTitle || 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS')}</div>
+<table>
+<thead><tr>${headers.map((h, i) => `<th style="width:${widths[i] || 'auto'};">${escapeHtml(h)}</th>`).join('')}</tr></thead>
+<tbody>${rowsHtml}</tbody>
+</table>
+</body>
+</html>`);
+            printWin.document.close();
+        }
+
+        function printLetterSmart() {
+            let beforePrintFired = false;
+            const onBeforePrint = () => { beforePrintFired = true; };
+            window.addEventListener('beforeprint', onBeforePrint, { once: true });
+
+            try {
+                window.focus();
+                window.print();
+            } catch (e) {
+                beforePrintFired = false;
+            }
+
+            setTimeout(() => {
+                window.removeEventListener('beforeprint', onBeforePrint);
+                if (!beforePrintFired && window.self !== window.top) {
+                    openFallbackPrintWindow();
+                }
+            }, 300);
+        }
+
+        async function exportToPDF() {
+            const records = appState.records || [];
+            if (!records.length) {
+                showToast('No hay filas para exportar.');
+                return;
+            }
+            showToast('Generando PDF Tamaño Carta con tipografía ajustada sin amontonamientos...');
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+            const pageW = pdf.internal.pageSize.getWidth();   // 279.4 mm
+            const pageH = pdf.internal.pageSize.getHeight();  // 215.9 mm
+            const marginX = 9;
+            const marginY = 9;
+            const usableW = pageW - marginX * 2;
+            const usableH = pageH - marginY * 2;
+
+            const fontPt = Number(appState.pdfSettings?.fontSize || 9);
+            const fontPx = Math.round(fontPt * 1.45);
+            const lineH = appState.pdfSettings?.lineHeight || '1.45';
+            const cellPad = `${appState.pdfSettings?.cellPadding || '9'}px`;
+            const renderWidthPx = 1280;
+
+            const buildPageTableElement = (sliceRows, startIndex, includeBanner) => {
+                const wrapper = document.createElement('div');
+                wrapper.style.width = `${renderWidthPx}px`;
+                wrapper.style.background = '#ffffff';
+                wrapper.style.fontFamily = 'Arial, Helvetica, sans-serif';
+                wrapper.style.padding = '2px';
+                wrapper.style.boxSizing = 'border-box';
+
+                if (includeBanner) {
+                    const banner = document.createElement('div');
+                    banner.style.backgroundColor = '#ffff00';
+                    banner.style.color = '#000000';
+                    banner.style.border = '2px solid #000000';
+                    banner.style.borderBottom = 'none';
+                    banner.style.padding = '10px 14px';
+                    banner.style.textAlign = 'center';
+                    banner.style.fontWeight = '900';
+                    banner.style.fontSize = '16px';
+                    banner.style.letterSpacing = '0.4px';
+                    banner.textContent = appState.bannerTitle || 'FORMATO SITUACIONES ATIPICAS CONTROL ESCOLAR ALUMNOS INSCRITOS';
+                    wrapper.appendChild(banner);
+                }
+
+                const headers = appState.columnHeaders || [
+                    'NO', 'MATRICULA', 'LICENCIATURA', 'NOMBRE DEL ALUMNO',
+                    'GRUPO', 'INCIDENCIA', 'ACCION REALIZADA', 'COMENTARIO DE SOLUCIÓN DE LA SITUACION ATIPICA'
+                ];
+                const widths = ['4%', '8%', '13%', '17%', '5%', '16%', '21%', '16%'];
+
+                const tbl = document.createElement('table');
+                tbl.style.width = '100%';
+                tbl.style.borderCollapse = 'collapse';
+                tbl.style.tableLayout = 'fixed';
+                tbl.style.wordBreak = 'break-word';
+                tbl.style.overflowWrap = 'break-word';
+
+                const thead = document.createElement('thead');
+                const headTr = document.createElement('tr');
+                headers.forEach((hText, i) => {
+                    const th = document.createElement('th');
+                    th.style.border = '1.5px solid #000000';
+                    th.style.backgroundColor = '#f8fafc';
+                    th.style.color = '#000000';
+                    th.style.fontWeight = '800';
+                    th.style.fontSize = `${Math.max(11, fontPx - 1)}px`;
+                    th.style.lineHeight = '1.35';
+                    th.style.padding = '8px 6px';
+                    th.style.textAlign = 'center';
+                    th.style.width = widths[i] || 'auto';
+                    th.textContent = hText;
+                    headTr.appendChild(th);
+                });
+                thead.appendChild(headTr);
+                tbl.appendChild(thead);
+
+                const tbody = document.createElement('tbody');
+                sliceRows.forEach((rec, idx) => {
+                    const tr = document.createElement('tr');
+                    const vals = [
+                        String(startIndex + idx + 1),
+                        rec.matricula || '',
+                        rec.licenciatura || '',
+                        rec.nombre || '',
+                        rec.grupo || '',
+                        rec.incidencia || '',
+                        rec.accion || '',
+                        rec.comentario || ''
+                    ];
+                    vals.forEach((val, cIdx) => {
+                        const td = document.createElement('td');
+                        td.style.border = '1.5px solid #000000';
+                        td.style.padding = `${cellPad} 8px`;
+                        td.style.fontSize = `${fontPx}px`;
+                        td.style.lineHeight = lineH;
+                        td.style.letterSpacing = '0.2px';
+                        td.style.color = '#000000';
+                        td.style.verticalAlign = 'middle';
+                        td.style.textAlign = (cIdx === 0 || cIdx === 1 || cIdx === 2 || cIdx === 4) ? 'center' : 'left';
+                        td.style.fontWeight = (cIdx === 0 || cIdx === 1 || cIdx === 2 || cIdx === 3 || cIdx === 4) ? '700' : '400';
+                        td.textContent = val;
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+                tbl.appendChild(tbody);
+                wrapper.appendChild(tbl);
+                return wrapper;
+            };
+
+            const staging = document.createElement('div');
+            staging.style.position = 'fixed';
+            staging.style.left = '-14000px';
+            staging.style.top = '0';
+            staging.style.background = '#ffffff';
+            document.body.appendChild(staging);
+
+            try {
+                const measureBox = buildPageTableElement(records, 0, true);
+                staging.appendChild(measureBox);
+                const bannerH = measureBox.firstChild?.offsetHeight || 42;
+                const theadH = measureBox.querySelector('thead')?.offsetHeight || 38;
+                const rowEls = Array.from(measureBox.querySelectorAll('tbody tr'));
+                const pxToMmScale = usableW / renderWidthPx;
+
+                const pages = [];
+                let currentBatch = [];
+                let currentStartIdx = 0;
+                let usedHeightPx = bannerH + theadH + 18;
+                const maxPageHeightPx = (usableH - 6) / pxToMmScale;
+
+                rowEls.forEach((trEl, idx) => {
+                    const rowH = trEl.offsetHeight || 34;
+                    if (currentBatch.length > 0 && (usedHeightPx + rowH) > maxPageHeightPx) {
+                        pages.push({ rows: currentBatch, startIndex: currentStartIdx });
+                        currentBatch = [records[idx]];
+                        currentStartIdx = idx;
+                        usedHeightPx = bannerH + theadH + 18 + rowH;
+                    } else {
+                        currentBatch.push(records[idx]);
+                        usedHeightPx += rowH;
+                    }
+                });
+                if (currentBatch.length > 0) {
+                    pages.push({ rows: currentBatch, startIndex: currentStartIdx });
+                }
+
+                staging.innerHTML = '';
+
+                for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+                    if (pIdx > 0) pdf.addPage('letter', 'landscape');
+                    const pageNode = buildPageTableElement(pages[pIdx].rows, pages[pIdx].startIndex, true);
+                    staging.appendChild(pageNode);
+                    const canvas = await html2canvas(pageNode, { scale: 2.3, backgroundColor: '#ffffff' });
+                    const imgData = canvas.toDataURL('image/png', 1.0);
+                    const imgW = usableW;
+                    const imgH = Math.min(usableH - 5, (canvas.height * imgW) / canvas.width);
+                    pdf.addImage(imgData, 'PNG', marginX, marginY, imgW, imgH, undefined, 'FAST');
+
+                    pdf.setFontSize(8.5);
+                    pdf.setTextColor(70);
+                    pdf.text(`Hoja ${pIdx + 1} de ${pages.length} · Control Escolar UAMP`, pageW - marginX, pageH - 3.5, { align: 'right' });
+                    staging.innerHTML = '';
+                }
+
+                pdf.save(`Situaciones_Atipicas_UAMP_Carta_v${appState.version || 1}.pdf`);
+                showToast(`PDF Tamaño Carta generado en ${pages.length} hoja(s) con texto ajustado.`);
+            } catch (e) {
+                openFallbackPrintWindow();
+            } finally {
+                if (staging.parentNode) staging.parentNode.removeChild(staging);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            hydrateStateOnBoot();
+            renderAtipicasTable();
+            await syncGlobalFromGithub(false);
+            setInterval(() => syncGlobalFromGithub(false), 10000);
+        });
+    </script>
+
+</body></html>
